@@ -1,0 +1,14 @@
+#include <stdio.h>
+#include <unistd.h>
+
+int main(){
+ int fd[2]; pipe(fd);
+ if(fork()==0){
+  char msg[20];
+  read(fd[0],msg,20);
+  printf("%s\n",msg);
+ }
+ else{
+  write(fd[1],"Hello Pipe",11);
+ }
+}

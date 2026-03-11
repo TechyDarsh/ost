@@ -1,0 +1,18 @@
+#!/bin/bash
+while true
+do
+echo "1.Date 2.Ls 3.Pwd 4.Cat 5.Head 6.Tail 7.Grep 8.Who 9.Ps 10.Exit"
+read ch
+case $ch in
+1) date;;
+2) ls -l;;
+3) pwd;;
+4) read f; cat $f;;
+5) read f; head $f;;
+6) read f; tail $f;;
+7) read f p; grep $p $f;;
+8) who;;
+9) ps;;
+10) exit;;
+esac
+done

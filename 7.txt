@@ -1,0 +1,9 @@
+#include <stdio.h>
+
+int main(){
+ FILE *fp=popen("date","r");
+ char s[50];
+ fgets(s,50,fp);
+ printf("%s",s);
+ pclose(fp);
+}

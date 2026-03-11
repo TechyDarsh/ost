@@ -1,0 +1,19 @@
+#include <stdio.h>
+#include <unistd.h>
+
+int main(){
+ if(fork()==0){sleep(5);printf("Parent=%d\n",getppid());}
+ else printf("Parent exit\n");
+}
+
+
+
+
+#bash
+#include <stdio.h>
+#include <unistd.h>
+
+int main(){
+ if(fork()==0) printf("Child exit\n");
+ else{sleep(10);printf("Parent exit\n");}
+}

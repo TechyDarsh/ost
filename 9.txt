@@ -1,0 +1,11 @@
+#include <stdio.h>
+#include <sys/shm.h>
+#include <unistd.h>
+
+int main(){
+ int id=shmget(1,50,0666|IPC_CREAT);
+ char *p=shmat(id,NULL,0);
+
+ if(fork()==0){sleep(1);printf("%s\n",p);}
+ else sprintf(p,"Hello IPC");
+}

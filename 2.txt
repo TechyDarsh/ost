@@ -1,0 +1,14 @@
+#!/bin/bash
+while true
+do
+echo "1.Create 2.Copy 3.Rename 4.Delete 5.Permission 6.Exit"
+read ch
+case $ch in
+1) read f; touch $f;;
+2) read s d; cp $s $d;;
+3) read s d; mv $s $d;;
+4) read f; rm $f;;
+5) read f; ls -l $f;;
+6) exit;;
+esac
+done
